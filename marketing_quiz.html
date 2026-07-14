@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MKT 301 — Comprehensive Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #e9e2d0;
+    --paper-dark: #ded5bd;
+    --ink: #211d17;
+    --ink-soft: #4a4436;
+    --red: #b23a2e;
+    --red-dark: #8f2d23;
+    --teal: #2b5f5a;
+    --gold-rule: #a88b4a;
+    --card-shadow: 0 1px 0 rgba(33,29,23,0.08), 0 12px 30px -14px rgba(33,29,23,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(255,255,255,0.25), transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:48px 20px 80px;
+    line-height:1.5;
+  }
+  .noise{
+    position:fixed; inset:0; pointer-events:none; opacity:0.045; mix-blend-mode:multiply;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, #000 2px, #000 3px);
+    z-index:0;
+  }
+  .sheet{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:720px;
+    background:#f3eee0;
+    border:1px solid rgba(33,29,23,0.15);
+    box-shadow:var(--card-shadow);
+    padding:0;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute;
+    left:64px; top:0; bottom:0;
+    width:1px;
+    background:rgba(178,58,46,0.18);
+    pointer-events:none;
+  }
+  header.masthead{
+    padding:34px 40px 22px 84px;
+    border-bottom:2px solid var(--ink);
+    position:relative;
+  }
+  .course-code{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:32px;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .subtitle{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .field-row{
+    display:flex;
+    gap:28px;
+    margin-top:18px;
+    font-size:11px;
+    font-family:'IBM Plex Sans', sans-serif;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .field-row .val{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink);
+    font-size:13px;
+    text-transform:none;
+    letter-spacing:0;
+    border-bottom:1px dotted rgba(33,29,23,0.4);
+    padding-bottom:2px;
+    margin-top:3px;
+    min-width:64px;
+  }
+
+  main{ padding:30px 40px 40px 84px; position:relative; }
+
+  /* START SCREEN */
+  #start-screen p{ font-size:14.5px; color:var(--ink-soft); max-width:52ch; }
+  .instructions{
+    background:rgba(43,95,90,0.07);
+    border:1px solid rgba(43,95,90,0.25);
+    padding:16px 18px;
+    font-size:13px;
+    margin:20px 0 28px;
+    color:var(--ink);
+  }
+  .instructions strong{ color:var(--teal); }
+
+  button{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    letter-spacing:0.03em;
+    cursor:pointer;
+    border:none;
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+    padding:13px 26px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:12.5px;
+  }
+  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 6px 14px -6px rgba(0,0,0,0.4); }
+  .btn-primary:active{ transform:translateY(0px); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid var(--ink);
+    padding:11px 22px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    font-size:12.5px;
+  }
+  .btn-ghost:hover{ background:rgba(33,29,23,0.06); }
+
+  /* QUIZ SCREEN */
+  .progress-line{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .progress-track{
+    position:relative;
+    height:6px;
+    background:rgba(33,29,23,0.12);
+    margin-bottom:26px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--teal);
+    width:0%;
+    transition:width 0.35s ease;
+  }
+
+  .q-num{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:13px;
+    color:var(--red);
+    margin-bottom:8px;
+  }
+  .q-text{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    line-height:1.4;
+    margin:0 0 22px;
+    color:var(--ink);
+  }
+
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:26px; }
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:13px 16px;
+    background:var(--paper);
+    border:1.5px solid rgba(33,29,23,0.28);
+    cursor:pointer;
+    text-align:left;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--ink);
+    position:relative;
+  }
+  .option:hover:not(.locked){
+    border-color:var(--ink);
+    background:#efe9db;
+  }
+  .option .letter{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    font-size:12px;
+    width:22px; height:22px;
+    border:1.5px solid var(--ink);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    margin-top:1px;
+  }
+  .option.selected{ border-color:var(--teal); background:rgba(43,95,90,0.08); }
+  .option.correct-answer{
+    border-color:var(--teal);
+    background:rgba(43,95,90,0.12);
+  }
+  .option.correct-answer .letter{ background:var(--teal); border-color:var(--teal); color:#fff; }
+  .option.wrong-answer{
+    border-color:var(--red);
+    background:rgba(178,58,46,0.08);
+  }
+  .option.wrong-answer .letter{ background:var(--red); border-color:var(--red); color:#fff; }
+  .option.locked{ cursor:default; }
+  .option.dim{ opacity:0.55; }
+
+  .stamp-wrap{
+    position:relative;
+    min-height:56px;
+    margin-bottom:8px;
+  }
+  .stamp{
+    display:inline-block;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:7px 18px;
+    border:3px solid var(--teal);
+    color:var(--teal);
+    transform:rotate(-6deg);
+    opacity:0;
+    animation:stampIn 0.3s ease forwards;
+    border-radius:3px;
+    position:relative;
+  }
+  .stamp::after{
+    content:"";
+    position:absolute; inset:-3px;
+    border:3px solid currentColor;
+    border-radius:3px;
+    opacity:0.35;
+    transform:rotate(2deg);
+  }
+  .stamp.wrong{ color:var(--red); border-color:var(--red); }
+  .stamp.neutral{ color:var(--ink-soft); border-color:var(--ink-soft); font-size:14px; padding:8px 14px; text-transform:none; letter-spacing:0; }
+  @keyframes stampIn{
+    0%{ opacity:0; transform:rotate(-6deg) scale(1.6); }
+    60%{ opacity:1; }
+    100%{ opacity:1; transform:rotate(-6deg) scale(1); }
+  }
+
+  .nav-row{ display:flex; justify-content:flex-end; margin-top:6px; }
+
+  /* RESULTS SCREEN */
+  #results-screen{ display:none; }
+  .grade-block{
+    display:flex;
+    align-items:center;
+    gap:26px;
+    padding:22px 0 26px;
+    border-bottom:2px solid var(--ink);
+    margin-bottom:26px;
+  }
+  .grade-stamp{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:56px;
+    color:var(--red);
+    border:4px solid var(--red);
+    padding:6px 20px;
+    transform:rotate(-7deg);
+    border-radius:4px;
+    line-height:1;
+    position:relative;
+  }
+  .grade-stamp::after{
+    content:"";
+    position:absolute; inset:-4px;
+    border:4px solid var(--red);
+    opacity:0.3;
+    border-radius:4px;
+    transform:rotate(3deg);
+  }
+  .grade-meta{ font-family:'IBM Plex Sans', sans-serif; }
+  .grade-meta .score-line{ font-size:26px; font-weight:600; color:var(--ink); margin-bottom:4px; }
+  .grade-meta .score-sub{ font-size:12.5px; color:var(--ink-soft); letter-spacing:0.03em; }
+
+  .review-list{ display:flex; flex-direction:column; gap:0; }
+  .review-item{
+    padding:16px 0;
+    border-bottom:1px solid rgba(33,29,23,0.18);
+  }
+  .review-item:first-child{ border-top:1px solid rgba(33,29,23,0.18); }
+  .review-head{
+    display:flex; align-items:baseline; gap:10px; margin-bottom:8px;
+  }
+  .review-idx{ font-family:'IBM Plex Sans', sans-serif; font-size:11px; color:var(--ink-soft); letter-spacing:0.06em; }
+  .review-status{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:10.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    padding:2px 8px;
+    border-radius:2px;
+  }
+  .review-status.ok{ color:var(--teal); background:rgba(43,95,90,0.12); }
+  .review-status.bad{ color:var(--red); background:rgba(178,58,46,0.12); }
+  .review-q{ font-family:'Fraunces', serif; font-weight:600; font-size:15px; margin-bottom:6px; }
+  .review-detail{ font-size:12.5px; color:var(--ink-soft); }
+  .review-detail .yours{ color:var(--red-dark); }
+  .review-detail .right{ color:var(--teal); font-weight:500; }
+
+  .actions-row{ display:flex; gap:12px; margin-top:30px; }
+
+  footer.stub{
+    padding:14px 40px 14px 84px;
+    border-top:1px dashed rgba(33,29,23,0.3);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  @media (max-width:600px){
+    body{ padding:0; }
+    .sheet{ max-width:100%; border-left:none; border-right:none; }
+    .sheet::before{ left:28px; }
+    header.masthead, main, footer.stub{ padding-left:44px; padding-right:24px; }
+    h1.title{ font-size:24px; }
+    .grade-stamp{ font-size:38px; }
+  }
+
+  .skip-note{ font-size:11.5px; color:var(--ink-soft); font-style:italic; margin-top:-14px; margin-bottom:20px; }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="sheet">
+  <header class="masthead">
+    <div class="course-code">
+      <span>MKT 301 · Marketing Principles</span>
+      <span id="date-stamp"></span>
+    </div>
+    <h1 class="title">Comprehensive Final Review</h1>
+    <div class="subtitle">Foundations, strategy &amp; consumer insight — 49 items</div>
+    <div class="field-row">
+      <div>Name <span class="val" id="name-field">&nbsp;</span></div>
+      <div>Attempt <span class="val" id="attempt-field">1</span></div>
+      <div>Time limit <span class="val">none</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="start-screen">
+      <p>Forty-nine questions covering marketing fundamentals, segmentation &amp; targeting, positioning, consumer behavior, and marketing research — pulled together from your review set.</p>
+      <div class="instructions">
+        <strong>How grading works —</strong> select an option to lock it in; the correct answer is marked in the margin immediately after. One question in the source material had no answer key marked — it's included for review but won't count toward your score.
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">Begin the exam →</button>
+    </div>
+
+    <div id="quiz-screen" style="display:none;">
+      <div class="progress-line">
+        <span id="progress-label">Item 1 of 49</span>
+        <span id="score-label">Score 0 / 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="q-num" id="q-section">Section</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+      <div class="stamp-wrap" id="stamp-wrap"></div>
+      <div class="nav-row">
+        <button class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">Next question →</button>
+      </div>
+    </div>
+
+    <div id="results-screen">
+      <div class="grade-block">
+        <div class="grade-stamp" id="letter-grade">A</div>
+        <div class="grade-meta">
+          <div class="score-line" id="score-line">0 / 0 correct</div>
+          <div class="score-sub" id="score-sub">0% — graded item response</div>
+        </div>
+      </div>
+      <div class="review-list" id="review-list"></div>
+      <div class="actions-row">
+        <button class="btn-primary" onclick="restartQuiz()">Retake exam</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="stub">
+    <span>Answer sheet · self-graded</span>
+    <span id="footer-progress">0 / 49 items</span>
+  </footer>
+</div>
+
+<script>
+const QUIZ_DATA = [{"q": "(Question text missing in source document)", "options": [{"letter": "A", "text": "Human welfare", "correct": false}, {"letter": "B", "text": "Want satisfaction", "correct": false}, {"letter": "C", "text": "Company profits", "correct": false}, {"letter": "D", "text": "Short-run wants", "correct": false}]}, {"q": "The set of marketing tools a firm uses to implement its marketing strategy is called the _______.", "options": [{"letter": "A", "text": "Promotion mix", "correct": false}, {"letter": "B", "text": "Product mix", "correct": false}, {"letter": "C", "text": "Marketing mix", "correct": true}, {"letter": "D", "text": "Marketing effort", "correct": false}]}, {"q": "Building, keeping, and growing profitable relationships by delivering customer value and satisfaction is called _______.", "options": [{"letter": "A", "text": "Customer lifetime value", "correct": false}, {"letter": "B", "text": "Customer perceived value", "correct": false}, {"letter": "C", "text": "Customer relationship management", "correct": true}, {"letter": "D", "text": "Database marketing", "correct": false}]}, {"q": "Customer-perceived value is determined by a customer's _______ of the benefits and costs of a market offering relative to those of competing offers.", "options": [{"letter": "A", "text": "Personal assessment", "correct": true}, {"letter": "B", "text": "Rational expectations", "correct": false}, {"letter": "C", "text": "Accurate assessment", "correct": false}, {"letter": "D", "text": "Objective evaluation", "correct": false}]}, {"q": "It is most accurate to say that customers buy from stores and firms that offer which of the following?", "options": [{"letter": "A", "text": "The highest value for the dollar", "correct": false}, {"letter": "B", "text": "The highest customer-perceived value", "correct": true}, {"letter": "C", "text": "The highest level of customer satisfaction", "correct": false}, {"letter": "D", "text": "The most attractive company image", "correct": false}]}, {"q": "In which of the following situations has a company most actively turned its consumers into marketing partners?", "options": [{"letter": "A", "text": "American Airlines awards frequent flyer points to returning customers.", "correct": false}, {"letter": "B", "text": "Paige Premium Denim jeans provide a superior quality and a perfect fit.", "correct": false}, {"letter": "C", "text": "iRobot invites enthusiastic Roomba owners to develop and share their own programs and uses for the company's robotic vacuum.", "correct": true}, {"letter": "D", "text": "Best Buy distinguishes between its best customers, called angels, and its less profitable customers, called demons, stocking merchandise to appeal to separate groups of its angels.", "correct": false}]}, {"q": "Pete Sanchez, a recent graduate of business school, has a different approach than his marketing manager, who believes in keeping customers at arm's length and using mass media advertising. Pete knows that today few successful firms still practice true _______ and are instead turning to selective relationship management.", "options": [{"letter": "A", "text": "Frequency marketing", "correct": false}, {"letter": "B", "text": "Mass marketing", "correct": true}, {"letter": "C", "text": "Customer satisfaction", "correct": false}, {"letter": "D", "text": "Market segmentation", "correct": false}]}, {"q": "Which of the following marketing management concepts is most likely to lead to marketing myopia?", "options": [{"letter": "A", "text": "Customer-driven marketing", "correct": false}, {"letter": "B", "text": "Product concept", "correct": true}, {"letter": "C", "text": "Social marketing", "correct": false}, {"letter": "D", "text": "Production concept", "correct": false}]}, {"q": "The _______ concept is aligned with the philosophy of continuous product improvement and the belief that customers will choose products that offer the most in quality, performance, and innovative features.", "options": [{"letter": "A", "text": "Product", "correct": true}, {"letter": "B", "text": "Production", "correct": false}, {"letter": "C", "text": "Customer", "correct": false}, {"letter": "D", "text": "Marketing", "correct": false}]}, {"q": "Qualitative research tends to:", "options": [{"letter": "A", "text": "Employ a non-structured question format.", "correct": false}, {"letter": "B", "text": "Utilize small sample sizes.", "correct": false}, {"letter": "C", "text": "Rely on very subjective content, interpretive, or semiotic analysis procedures.", "correct": false}, {"letter": "D", "text": "All of the above.", "correct": true}]}, {"q": "Which of the following best explains why consumers have greater power and control in today's marketplace?", "options": [{"letter": "A", "text": "Implementation of the product concept has resulted in continually improving products.", "correct": false}, {"letter": "B", "text": "Customer-driven marketing creates products and services that meet customers' future needs.", "correct": false}, {"letter": "C", "text": "More companies are implementing social marketing and weighing long-term costs and benefits.", "correct": false}, {"letter": "D", "text": "Through new communication technologies, customers have more access to information and more methods of sharing their opinions with other customers.", "correct": true}]}, {"q": "A premium coffee brand wants to enter a saturated urban market where several competitors already offer similar quality and pricing. Which strategy best reflects the principle of differentiation based on value, not just features?", "options": [{"letter": "A", "text": "Copy the market leader's packaging and store placement, focusing mainly on matching their shelf presence", "correct": false}, {"letter": "B", "text": "Launch a nearly identical product but offer a slightly lower price than the main competitor", "correct": false}, {"letter": "C", "text": "Increase advertising frequency on social media with generic slogans about great taste and freshness", "correct": false}, {"letter": "D", "text": "Introduce a subscription model that delivers curated, single-origin coffees with personalized tasting notes and virtual barista sessions", "correct": true}]}, {"q": "A fitness app has strong downloads but poor long-term engagement. Data shows most users stop using the app after two weeks. Which approach best applies the principle of customer-centric value creation to improve retention?", "options": [{"letter": "A", "text": "Offer a one-time 50% discount on the annual subscription to all new users during signup", "correct": false}, {"letter": "B", "text": "Increase the number of push notifications to remind users to work out every day at a fixed time", "correct": false}, {"letter": "C", "text": "Add more advanced workout plans designed by celebrity trainers without changing anything else", "correct": false}, {"letter": "D", "text": "Introduce an onboarding flow that asks about users' goals, constraints, and preferences, then dynamically personalizes workout plans, reminders, and motivational messages over time", "correct": true}]}, {"q": "A mid-sized B2B software company sells workflow automation tools to manufacturers. Their sales team keeps pushing product features, but prospects say they are unsure of the business impact. Which strategic shift best reflects a move from product orientation to market orientation?", "options": [{"letter": "A", "text": "Add more complex features requested by a few large existing customers to demonstrate technical leadership", "correct": false}, {"letter": "B", "text": "Offer deeper discounts to early adopters to entice them to try the platform even if they do not fully understand its value", "correct": false}, {"letter": "C", "text": "Train the sales team to memorize every technical feature and module so they can answer any detailed question on the spot", "correct": false}, {"letter": "D", "text": "Reposition sales conversations around quantifiable outcomes like reduced downtime and labor savings, supported by case studies and ROI calculators tailored to each prospect's operations", "correct": true}]}, {"q": "A sustainable clothing brand is deciding on a target segment for a new line of eco-friendly office wear. Which targeting strategy best reflects effective segmentation and a clear value proposition in a real-world context?", "options": [{"letter": "A", "text": "Focus on urban young professionals in consulting and tech who value sustainability, are willing to pay a premium, and work in environments where style and brand image matter", "correct": true}, {"letter": "B", "text": "Target all working adults globally because everyone needs clothes and sustainability is a universal concern", "correct": false}, {"letter": "C", "text": "Target only price-sensitive college students who buy clothing mainly during major sales events", "correct": false}, {"letter": "D", "text": "Target retirees who rarely buy new office wear but care about comfort and low prices", "correct": false}]}, {"q": "A grocery delivery startup wants to increase customer lifetime value (CLV). Analysis shows heavy users order weekly, while light users order once every two months. Which initiative best applies relationship marketing principles to grow CLV among both segments?", "options": [{"letter": "A", "text": "Launch a single aggressive discount campaign giving 30% off on the next order for all users, regardless of behavior", "correct": false}, {"letter": "B", "text": "Send the same weekly promotional email to all customers featuring random products on sale", "correct": false}, {"letter": "C", "text": "Introduce a tiered loyalty program where weekly users earn perks like free delivery and exclusive products, while light users receive tailored bundles and reminders aligned with their past purchase patterns", "correct": true}, {"letter": "D", "text": "Focus all marketing on acquiring new customers through influencer sponsorships, assuming CLV will grow naturally as the base expands", "correct": false}]}, {"q": "A new electric scooter brand is entering a city where there are already two major players. It has limited budget but wants to build strong brand positioning. Which action best demonstrates effective positioning based on a differentiated brand meaning?", "options": [{"letter": "A", "text": "Offer the lowest price in the market by cutting costs on safety features and customer support", "correct": false}, {"letter": "B", "text": "Copy the leading competitor's tagline and brand colors to create familiarity and reduce perceived risk", "correct": false}, {"letter": "C", "text": "Position the brand as the safest and most community-friendly option, focusing on reinforced brakes, mandatory safety tutorials in the app, and partnerships with local schools and neighborhoods", "correct": true}, {"letter": "D", "text": "Match competitors on price and features, then invest the entire budget in generic outdoor advertising that simply shows the scooter and logo", "correct": false}]}, {"q": "A local restaurant struggles with inconsistent customer flow: some nights are packed, while weekdays are often empty. The owner wants to increase weekday traffic without cheapening the brand. Which tactic best applies the principle of integrated marketing mix management?", "options": [{"letter": "A", "text": "Create a separate low-quality weekday menu with reduced portion sizes and minimal service to cut costs", "correct": false}, {"letter": "B", "text": "Offer deep across-the-board discounts on all menu items every weekday, promoting them solely via a small sign at the entrance", "correct": false}, {"letter": "C", "text": "Introduce a themed weekday experience (for example, \"regional tasting nights\" with a curated menu and storytelling from the chef), support it with social media content, email invitations to regulars, and partnerships with local offices for group bookings", "correct": true}, {"letter": "D", "text": "Change only the tablecloth color on weekdays to make the experience feel different, without adjusting menu, communication, or pricing", "correct": false}]}, {"q": "A mid-sized coffee chain notices that large competitors dominate prime city-center locations, making it expensive to compete on visibility. Which competitive strategy would most effectively help the chain differentiate and win market share without matching location spend?", "options": [{"letter": "A", "text": "Copying the exact menu and store design of the largest competitor", "correct": false}, {"letter": "B", "text": "Investing heavily in mass TV ads to build a national brand image", "correct": false}, {"letter": "C", "text": "Focusing on a narrow niche such as specialty single-origin coffees and barista-led experiences", "correct": true}, {"letter": "D", "text": "Competing purely on lowest price across all products", "correct": false}]}, {"q": "A SaaS company targets small retailers with an inventory management tool. A large competitor starts offering a basic version of a similar tool for free. Many customers consider switching. Which strategic response is most aligned with a defensible competitive strategy?", "options": [{"letter": "A", "text": "Slash prices to match the free offer and reduce service levels", "correct": false}, {"letter": "B", "text": "Aggressively criticize the free product in ads as useless without providing evidence", "correct": false}, {"letter": "C", "text": "Invest in advanced analytics, integrations, and human support, and reposition the product as a premium solution for serious retailers", "correct": true}, {"letter": "D", "text": "Abandon the market and look for an unrelated opportunity", "correct": false}]}, {"q": "A discount airline considers adding extra legroom and complimentary meals to attract business travelers, but doing so would raise costs significantly. What key question should managers ask to ensure this move aligns with a consistent competitive strategy?", "options": [{"letter": "A", "text": "Can we copy the service levels of full-service airlines exactly, regardless of cost?", "correct": false}, {"letter": "B", "text": "Will this change allow us to charge higher prices and attract a profitable new segment without confusing our brand positioning?", "correct": true}, {"letter": "C", "text": "Will adding these features help us win every type of customer in the market?", "correct": false}, {"letter": "D", "text": "Can we maintain our lowest-price guarantee even if our costs increase significantly?", "correct": false}]}, {"q": "A local grocery chain faces a new entrant that competes aggressively on price, undercutting many of its staple products. The local chain has strong relationships with regional suppliers and a reputation for fresh, seasonal produce. Which strategy best leverages its existing strengths?", "options": [{"letter": "A", "text": "Highlight hyper-local sourcing, seasonal specialties, and in-store tastings, and introduce a modestly priced private-label line", "correct": true}, {"letter": "B", "text": "Reduce variety to only the cheapest items and cut staff to lower costs", "correct": false}, {"letter": "C", "text": "Ignore the new entrant and maintain current operations without change", "correct": false}]}, {"q": "Selecting which segments of a population of customers to serve is called _______.", "options": [{"letter": "A", "text": "Market segmentation", "correct": false}, {"letter": "B", "text": "Positioning", "correct": false}, {"letter": "C", "text": "Customization", "correct": false}, {"letter": "D", "text": "Target marketing", "correct": true}]}, {"q": "Which of the following is the set of benefits a company promises to deliver the customer to satisfy their needs?", "options": [{"letter": "A", "text": "A money-back guarantee", "correct": false}, {"letter": "B", "text": "Low pricing", "correct": false}, {"letter": "C", "text": "A value proposition", "correct": true}, {"letter": "D", "text": "An attribute", "correct": false}]}, {"q": "Which customer question is answered by a company's value proposition?", "options": [{"letter": "A", "text": "\"Why should I buy your brand rather than a competitor's?\"", "correct": true}, {"letter": "B", "text": "\"How does your brand benefit me and society?\"", "correct": false}, {"letter": "C", "text": "\"What are the costs and benefits of your brand?\"", "correct": false}, {"letter": "D", "text": "\"What kind of experience will I have with products and services associated with this brand?\"", "correct": false}]}, {"q": "Which of the following marketing management orientations focuses primarily on improving efficiencies along the supply chain?", "options": [{"letter": "A", "text": "Production concept", "correct": true}, {"letter": "B", "text": "Product concept", "correct": false}, {"letter": "C", "text": "Selling concept", "correct": false}, {"letter": "D", "text": "Marketing concept", "correct": false}]}, {"q": "The product concept says that a company should do which of the following?", "options": [{"letter": "A", "text": "Improve marketing of its best products", "correct": false}, {"letter": "B", "text": "Market only those products with high customer appeal", "correct": false}, {"letter": "C", "text": "Focus on the target market and make products that meet those customers' demands", "correct": false}, {"letter": "D", "text": "Focus on making continuous product improvements", "correct": true}]}, {"q": "The Unilever company often categorizes various consumer attitudes and behaviors according to the demographic characteristics of the sample group. The firm's efforts would be best described as:", "options": [{"letter": "A", "text": "Causal research.", "correct": false}, {"letter": "B", "text": "Exploratory research.", "correct": false}, {"letter": "C", "text": "Descriptive research.", "correct": true}, {"letter": "D", "text": "Secondary research.", "correct": false}]}, {"q": "Primary data is developed from:", "options": [{"letter": "A", "text": "Surveys, experiments, and/or observation techniques.", "correct": false}, {"letter": "B", "text": "Data and data structures specifically collected and assembled for a current problem or opportunity.", "correct": false}, {"letter": "C", "text": "Exploratory, descriptive, or causal research.", "correct": false}, {"letter": "D", "text": "All of the above", "correct": true}]}, {"q": "All of the following are advantages associated with the use of qualitative research except:", "options": [{"letter": "A", "text": "Ease of generation of results.", "correct": true}, {"letter": "B", "text": "Richness of data.", "correct": false}, {"letter": "C", "text": "Accuracy of recording marketplace behaviors.", "correct": false}, {"letter": "D", "text": "Preliminary insights into building models and scale measurements.", "correct": false}]}, {"q": "A sportswear startup initially targeted all runners in Vietnam with a single product line and a unified marketing message. After analyzing its customer data, the company discovered that its most loyal buyers are urban women aged 30-45 who run for fitness and prefer eco-friendly apparel. The firm therefore decides to focus exclusively on this group and redesign its entire marketing mix to better meet their needs. Which strategic shift has the company made?", "options": [{"letter": "A", "text": "From undifferentiated marketing to concentrated marketing", "correct": true}, {"letter": "B", "text": "From differentiated marketing to concentrated marketing", "correct": false}, {"letter": "C", "text": "From mass marketing to differentiated marketing", "correct": false}, {"letter": "D", "text": "From concentrated marketing to undifferentiated marketing", "correct": false}]}, {"q": "After analyzing market data, a company selects young urban professionals as its primary target segment and decides to position its brand as a premium convenience solution. Which stage of the marketing process is illustrated?", "options": [{"letter": "A", "text": "Building an integrated marketing program", "correct": false}, {"letter": "B", "text": "Understanding the marketplace", "correct": false}, {"letter": "C", "text": "Designing a customer value-driven marketing strategy", "correct": true}, {"letter": "D", "text": "Capturing value from customers", "correct": false}]}, {"q": "A fashion brand markets custom-designed apparel, allowing customers to choose colors, materials, and personalized text through an online configurator. Which targeting approach does this strategy most closely resemble?", "options": [{"letter": "A", "text": "Local marketing", "correct": false}, {"letter": "B", "text": "Niche marketing", "correct": false}, {"letter": "C", "text": "Individual marketing", "correct": true}, {"letter": "D", "text": "Concentrated marketing", "correct": false}]}, {"q": "A beverage company finds that some consumers consistently choose high-protein drinks to enhance athletic performance, while others prefer functional beverages to support long-term health and weight management. These differences appear across multiple age groups and geographic areas. Which segmentation base does this insight MOST directly reflect?", "options": [{"letter": "A", "text": "Demographic segmentation, because the company can later align these preferences with age or income groups", "correct": false}, {"letter": "B", "text": "Psychographic segmentation, because the preferences reflect different orientations toward fitness and health", "correct": false}, {"letter": "C", "text": "Behavioral segmentation, because the consumers seek different benefits from the product", "correct": true}, {"letter": "D", "text": "Occasion-based segmentation, because the beverages will be consumed in different situations", "correct": false}]}, {"q": "A supermarket analyzes data from loyalty cards and past purchase records to understand customers’ buying patterns. This information is an example of:", "options": [{"letter": "A", "text": "Marketing research", "correct": false}, {"letter": "B", "text": "Competitive intelligence", "correct": false}, {"letter": "C", "text": "Internal data", "correct": true}, {"letter": "D", "text": "Observation", "correct": false}]}, {"q": "A new coffee chain analyzes supplier power (coffee beans), buyer price sensitivity, threat of new cafés, substitutes such as bubble tea, and rivalry among existing coffee brands. Which framework is the company using?", "options": [{"letter": "A", "text": "SWOT analysis", "correct": false}, {"letter": "B", "text": "VRIO framework", "correct": false}, {"letter": "C", "text": "Five Forces analysis", "correct": true}, {"letter": "D", "text": "PESTLE analysis", "correct": false}]}, {"q": "A fitness brand targets consumers who believe that maintaining physical health is an essential part of a disciplined and productive lifestyle. Which type of segmentation is primarily used?", "options": [{"letter": "A", "text": "Demographic", "correct": false}, {"letter": "B", "text": "Psychographic", "correct": true}, {"letter": "C", "text": "Behavioral", "correct": false}, {"letter": "D", "text": "Geographic", "correct": false}]}, {"q": "A premium bottled water brand invests heavily in advanced filtration technology and mineral balance to ensure superior purity and taste. The company believes that consumers will prefer its product because of its exceptional quality and scientific focus. Most of its marketing communication focuses on laboratory results and product performance. Which marketing concept is reflected in this approach?", "options": [{"letter": "A", "text": "Production concept", "correct": false}, {"letter": "B", "text": "Product concept", "correct": true}, {"letter": "C", "text": "Marketing concept", "correct": false}, {"letter": "D", "text": "Societal marketing concept", "correct": false}]}, {"q": "A customer prefers to buy eco-friendly products because environmental responsibility is widely emphasized in their society. Which factor most strongly explains this behavior?", "options": [{"letter": "A", "text": "Cultural factor", "correct": true}, {"letter": "B", "text": "Social factor", "correct": false}, {"letter": "C", "text": "Personal factor", "correct": false}, {"letter": "D", "text": "Psychological factor", "correct": false}]}, {"q": "A teenager insists on buying a particular clothing brand because it helps them feel accepted by their group of friends. Which factor most strongly influences this behavior?", "options": [{"letter": "A", "text": "Cultural factor", "correct": false}, {"letter": "B", "text": "Social factor", "correct": true}, {"letter": "C", "text": "Personal factor", "correct": false}, {"letter": "D", "text": "Psychological factor", "correct": false}]}, {"q": "In strategic marketing, firms often distinguish between value proposition and positioning when designing their market strategy. Which statement best describes the relationship between these two concepts?", "options": [{"letter": "A", "text": "Positioning defines the specific place a brand aims to occupy in the customer's mind, while the value proposition encompasses the broader bundle of benefits delivered to the customer.", "correct": true}, {"letter": "B", "text": "Positioning represents the total value delivered to the customer, whereas the value proposition is the specific perception the firm communicates in the market.", "correct": false}]}, {"q": "Which situation BEST illustrates the threat of substitutes in Five Forces analysis?", "options": [{"letter": "A", "text": "A new brand enters the market with aggressive pricing", "correct": false}, {"letter": "B", "text": "Consumers switch from coffee to energy drinks for caffeine", "correct": true}, {"letter": "C", "text": "Retailers demand higher margins from suppliers", "correct": false}, {"letter": "D", "text": "Existing competitors launch massive advertising campaigns", "correct": false}]}, {"q": "A marketing team spends several hours observing how customers prepare meals in their own kitchens in order to understand daily routines and frustrations. What method of discovering customer insights does this illustrate?", "options": [{"letter": "A", "text": "Focus group discussion", "correct": false}, {"letter": "B", "text": "Ethnographic observation", "correct": true}, {"letter": "C", "text": "Survey research", "correct": false}, {"letter": "D", "text": "Social listening", "correct": false}]}, {"q": "Which method is most suitable for discovering deep emotional motivations behind consumer behavior?", "options": [{"letter": "A", "text": "In-depth interviews", "correct": true}, {"letter": "B", "text": "Transaction data analysis", "correct": false}, {"letter": "C", "text": "Social listening", "correct": false}, {"letter": "D", "text": "Survey research", "correct": false}]}, {"q": "In Kotler’s framework, which statement about the customer journey is MOST accurate?", "options": [{"letter": "A", "text": "It replaces the buying behavior process", "correct": false}, {"letter": "B", "text": "It applies only after purchase", "correct": false}, {"letter": "C", "text": "It integrates multiple touchpoints across time", "correct": true}, {"letter": "D", "text": "It focuses mainly on awareness and purchase", "correct": false}]}, {"q": "A technology company positions its new watch as a \"luxury smartwatch.\" However, consumers worry that: smartwatches are usually not luxurious, and luxury watches typically lack advanced technology. To address this concern, the brand emphasizes that its product offers both premium craftsmanship and advanced digital functionality. These attributes represent:", "options": [{"letter": "A", "text": "Category points of parity", "correct": false}, {"letter": "B", "text": "Competitive points of parity", "correct": false}, {"letter": "C", "text": "Correlational points of parity", "correct": false}, {"letter": "D", "text": "Dual points of difference", "correct": true}]}, {"q": "After enjoying a positive experience with a restaurant, a customer recommends it to friends and shares photos on social media. Which stage of the customer journey does this represent?", "options": [{"letter": "A", "text": "Retention", "correct": false}, {"letter": "B", "text": "Advocacy", "correct": true}, {"letter": "C", "text": "Consideration", "correct": false}, {"letter": "D", "text": "Purchase", "correct": false}]}, {"q": "A new electric vehicle brand wants consumers to see its product as a legitimate alternative to gasoline-powered cars. Therefore, the company emphasizes that its vehicles have: comparable driving range, similar maximum speed, reliable long-distance usability. These attributes are primarily intended to establish:", "options": [{"letter": "A", "text": "Competitive points of parity", "correct": false}, {"letter": "B", "text": "Category points of parity", "correct": true}, {"letter": "C", "text": "Correlational points of parity", "correct": false}, {"letter": "D", "text": "Points of difference", "correct": false}]}, {"q": "A laptop manufacturer develops a cooling technology that allows its devices to run heavy software without overheating. In its communication, the brand claims it is \"the most reliable laptop for intensive professional work.\" The company also promises customers \"high performance without compromising portability.\" Which element is best represented by the statement \"high performance without compromising portability\"?", "options": [{"letter": "A", "text": "Differentiation", "correct": false}, {"letter": "B", "text": "Positioning", "correct": false}, {"letter": "C", "text": "Value proposition", "correct": true}, {"letter": "D", "text": "Market targeting", "correct": false}]}];
+
+let state = {
+  order: [],
+  current: 0,
+  answers: {}, // idx -> {selectedLetter, correctLetter, isCorrect, gradable}
+  scored: 0,
+  correct: 0
+};
+
+document.getElementById('date-stamp').textContent = new Date().toLocaleDateString('en-US', {year:'numeric', month:'short', day:'numeric'});
+
+function startQuiz(){
+  state.order = QUIZ_DATA.map((_, i) => i);
+  state.current = 0;
+  state.answers = {};
+  state.scored = 0;
+  state.correct = 0;
+  document.getElementById('start-screen').style.display = 'none';
+  document.getElementById('results-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  renderQuestion();
+}
+
+function restartQuiz(){
+  startQuiz();
+}
+
+function renderQuestion(){
+  const idx = state.order[state.current];
+  const q = QUIZ_DATA[idx];
+  const total = QUIZ_DATA.length;
+
+  document.getElementById('progress-label').textContent = `Item ${state.current+1} of ${total}`;
+  document.getElementById('footer-progress').textContent = `${state.current+1} / ${total} items`;
+  document.getElementById('progress-fill').style.width = ((state.current)/total*100) + '%';
+  updateScoreLabel();
+
+  document.getElementById('q-section').textContent = state.current < 30 ? 'Part I — Core Concepts' : 'Part II — Applied Scenarios';
+  document.getElementById('q-text').textContent = q.q;
+
+  const hasKey = q.options.some(o => o.correct);
+  const optsWrap = document.getElementById('options');
+  optsWrap.innerHTML = '';
+  q.options.forEach(opt => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.innerHTML = `<span class="letter">${opt.letter}</span><span>${escapeHtml(opt.text)}</span>`;
+    div.onclick = () => selectAnswer(idx, opt.letter, hasKey);
+    optsWrap.appendChild(div);
+  });
+
+  document.getElementById('stamp-wrap').innerHTML = '';
+  document.getElementById('next-btn').style.display = 'none';
+
+  // if already answered (e.g. navigating back — not used currently but safe)
+  if(state.answers[idx]){
+    lockOptions(idx, hasKey);
+  }
+}
+
+function updateScoreLabel(){
+  document.getElementById('score-label').textContent = `Score ${state.correct} / ${state.scored}`;
+}
+
+function selectAnswer(idx, letter, hasKey){
+  if(state.answers[idx]) return; // already locked
+  const q = QUIZ_DATA[idx];
+  const correctOpt = q.options.find(o => o.correct);
+  const isCorrect = hasKey ? (letter === correctOpt.letter) : null;
+
+  state.answers[idx] = {
+    selected: letter,
+    correct: hasKey ? correctOpt.letter : null,
+    isCorrect: isCorrect,
+    gradable: hasKey
+  };
+
+  if(hasKey){
+    state.scored += 1;
+    if(isCorrect) state.correct += 1;
+  }
+  updateScoreLabel();
+  lockOptions(idx, hasKey, letter);
+}
+
+function lockOptions(idx, hasKey, chosenLetter){
+  const q = QUIZ_DATA[idx];
+  const ans = state.answers[idx];
+  const chosen = chosenLetter || ans.selected;
+  const optsWrap = document.getElementById('options');
+  const children = Array.from(optsWrap.children);
+  children.forEach((div, i) => {
+    const opt = q.options[i];
+    div.classList.add('locked');
+    div.onclick = null;
+    if(opt.letter === chosen) div.classList.add('selected');
+    if(hasKey){
+      if(opt.correct) div.classList.add('correct-answer');
+      else if(opt.letter === chosen) div.classList.add('wrong-answer');
+      else div.classList.add('dim');
+    }
+  });
+
+  const stampWrap = document.getElementById('stamp-wrap');
+  stampWrap.innerHTML = '';
+  const stamp = document.createElement('div');
+  if(hasKey){
+    stamp.className = 'stamp' + (ans.isCorrect ? '' : ' wrong');
+    stamp.textContent = ans.isCorrect ? 'Correct' : 'Review';
+  } else {
+    stamp.className = 'stamp neutral';
+    stamp.textContent = 'No answer key marked in source — not scored';
+  }
+  stampWrap.appendChild(stamp);
+
+  document.getElementById('next-btn').style.display = 'inline-block';
+  document.getElementById('next-btn').textContent = state.current === QUIZ_DATA.length - 1 ? 'See results →' : 'Next question →';
+}
+
+function nextQuestion(){
+  if(state.current < QUIZ_DATA.length - 1){
+    state.current += 1;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:'smooth'});
+  } else {
+    showResults();
+  }
+}
+
+function showResults(){
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('results-screen').style.display = 'block';
+  document.getElementById('progress-fill').style.width = '100%';
+
+  const pct = state.scored ? Math.round((state.correct/state.scored)*100) : 0;
+  document.getElementById('score-line').textContent = `${state.correct} / ${state.scored} correct`;
+  document.getElementById('score-sub').textContent = `${pct}% — graded item response (1 item excluded, no key)`;
+
+  let grade = 'F';
+  if(pct >= 93) grade = 'A';
+  else if(pct >= 90) grade = 'A-';
+  else if(pct >= 87) grade = 'B+';
+  else if(pct >= 83) grade = 'B';
+  else if(pct >= 80) grade = 'B-';
+  else if(pct >= 77) grade = 'C+';
+  else if(pct >= 73) grade = 'C';
+  else if(pct >= 70) grade = 'C-';
+  else if(pct >= 60) grade = 'D';
+  document.getElementById('letter-grade').textContent = grade;
+
+  const list = document.getElementById('review-list');
+  list.innerHTML = '';
+  QUIZ_DATA.forEach((q, idx) => {
+    const ans = state.answers[idx];
+    if(!ans) return;
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    let statusHtml, detailHtml;
+    if(!ans.gradable){
+      statusHtml = `<span class="review-status" style="color:#4a4436;background:rgba(74,68,54,0.12);">Unscored</span>`;
+      detailHtml = `<div class="review-detail">Your pick: <span class="yours">${ans.selected}</span> — no answer key was marked for this item in the source document.</div>`;
+    } else {
+      statusHtml = ans.isCorrect
+        ? `<span class="review-status ok">Correct</span>`
+        : `<span class="review-status bad">Missed</span>`;
+      detailHtml = ans.isCorrect
+        ? `<div class="review-detail">Your answer: <span class="right">${ans.selected}. ${escapeHtml(q.options.find(o=>o.letter===ans.selected).text)}</span></div>`
+        : `<div class="review-detail">Your answer: <span class="yours">${ans.selected}. ${escapeHtml(q.options.find(o=>o.letter===ans.selected).text)}</span> · Correct: <span class="right">${ans.correct}. ${escapeHtml(q.options.find(o=>o.letter===ans.correct).text)}</span></div>`;
+    }
+    item.innerHTML = `
+      <div class="review-head">
+        <span class="review-idx">Item ${idx+1}</span>
+        ${statusHtml}
+      </div>
+      <div class="review-q">${escapeHtml(q.q)}</div>
+      ${detailHtml}
+    `;
+    list.appendChild(item);
+  });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+</script>
+</body>
+</html>
